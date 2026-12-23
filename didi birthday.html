@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classified: For Didi Only</title>
+  <style>
+    :root {
+      --bg1: #fff5f7;
+      --bg2: #fef2f8;
+      --card: #ffffff;
+      --accent: #e11d48;
+      --accent-soft: #ffe4e6;
+      --text: #1f2937;
+      --muted: #6b7280;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2), #fdf4ff);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .progress {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #f3c6d3;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      width: 26px;
+      background: var(--accent);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 410px;
+      background: var(--card);
+      border-radius: 26px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(225, 29, 72, 0.12);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      animation: popIn 0.45s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .slide { display: none; }
+    .slide.active { display: block; animation: popIn 0.4s ease; }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1, h2 {
+      margin: 0 0 10px;
+      line-height: 1.25;
+      color: #111827;
+    }
+
+    p {
+      margin: 0 0 18px;
+      line-height: 1.55;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .big-emoji {
+      font-size: 54px;
+      margin: 8px 0 14px;
+      display: block;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      min-height: 54px;
+      position: relative;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.25);
+    }
+
+    .btn-primary:hover { background: #be123c; }
+
+    .btn-soft {
+      background: #f3f4f6;
+      color: #111827;
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #fff5f7;
+      border: 1.5px solid #fecdd3;
+      color: #1f2937;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .quiz-option:hover {
+      background: #ffe4e6;
+    }
+
+    .secret-msg {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 600;
+      min-height: 22px;
+    }
+
+    .bond-box {
+      background: #fff5f7;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      text-align: left;
+      font-size: 14px;
+      color: #374151;
+      border-left: 4px solid var(--accent);
+    }
+
+    .envelope {
+      background: #fff1f2;
+      border: 2px dashed #fda4af;
+      border-radius: 18px;
+      padding: 18px;
+      margin: 12px 0 18px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .envelope:hover { transform: scale(1.02); }
+
+    .letter-text {
+      display: none;
+      text-align: left;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #374151;
+      background: #fffafb;
+      border: 1px solid #ffe4e6;
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 12px;
+      white-space: pre-line;
+    }
+
+    .letter-text.open { display: block; animation: popIn 0.4s ease; }
+
+    .trip-pill {
+      display: inline-block;
+      background: #f0fdf4;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -12px;
+      width: 9px;
+      height: 14px;
+      opacity: 0.9;
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(540deg);
+        opacity: 0.2;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress" id="progressDots">
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+
+  <div class="card">
+    <!-- SLIDE 1: Suspicious Warning -->
+    <div class="slide active" id="slide-0">
+      <span class="badge">Slide 1 • Restricted Access</span>
+      <span class="big-emoji">🕵️‍♀️</span>
+      <h2>Hold on... is this Didi?</h2>
+      <p>Someone very suspicious (probably your favourite sister) locked a tiny secret file just for you. Enter only if you promise not to smile too much.</p>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="goTo(1)">Yes, that’s me</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: Playful Dodging Question -->
+    <div class="slide" id="slide-1">
+      <span class="badge">Slide 2 • Security Check</span>
+      <span class="big-emoji">🤨</span>
+      <h2>Quick check: Do you admit I’m your bestest sibling?</h2>
+      <p>Choose wisely. The system might be a little rigged.</p>
+      <div class="btn-row">
+        <button class="btn-primary" id="yesBtn" onclick="goTo(2)">Obviously yes</button>
+        <button class="btn-soft" id="noBtn">No way</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: Suspicious Vibe Quiz -->
+    <div class="slide" id="slide-2">
+      <span class="badge">Slide 3 • Evidence File</span>
+      <span class="big-emoji">📁</span>
+      <h2>Why are you honestly the best?</h2>
+      <p>Pick one to unlock the next slide (hint: try tapping any).</p>
+      <button class="quiz-option" onclick="revealReason(0)">A. You support me even when I make zero sense</button>
+      <button class="quiz-option" onclick="revealReason(1)">B. You’re genuinely the kindest & most humble person</button>
+      <button class="quiz-option" onclick="revealReason(2)">C. Somehow you look pretty even when you’re tired</button>
+      <div class="secret-msg" id="quizMsg"></div>
+      <div class="btn-row">
+        <button class="btn-primary" id="nextFromQuiz" style="display:none;" onclick="goTo(3)">Unlock Slide 4 →</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: Our Bond -->
+    <div class="slide" id="slide-3">
+      <span class="badge">Slide 4 • Our Bond</span>
+      <span class="big-emoji">🤍</span>
+      <h2>What you actually mean to me</h2>
+      <div class="bond-box">✨ My safe person when life gets too loud or confusing.</div>
+      <div class="bond-box">😂 My favourite person to share random gossip and inside jokes with.</div>
+      <div class="bond-box">🛡️ The one person who always stands in my corner without asking twice.</div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="goTo(4)">Open My Letter →</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: Tap-to-Open Letter + Digital Bouquet -->
+    <div class="slide" id="slide-4">
+      <span class="badge">Slide 5 • Sealed Note</span>
+      <span class="big-emoji">💐</span>
+      <h2>A tiny bouquet & a note</h2>
+      <p>Tap the envelope below to read it.</p>
+      <div class="envelope" onclick="openLetter()">
+        <strong>💌 Tap to unseal your letter</strong>
+      </div>
+      <div class="letter-text" id="letterText">Didi,
+
+Honestly, I just wanted to say thank you for being you. You’re the most beautiful, humble person I know, and having you support me through everything means more to me than I can ever put into words.
+
+I just really, really want you to always be happy. You deserve all the good things in life. I love you so, so much.
+
+— Tamanna</div>
+      <div class="btn-row">
+        <button class="btn-primary" id="toFinalBtn" style="display:none;" onclick="goTo(5); startConfetti();">One last surprise →</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: Birthday + Trip Wish -->
+    <div class="slide" id="slide-5">
+      <span class="badge">Slide 6 • Final Surprise</span>
+      <span class="big-emoji">🎂✈️</span>
+      <div class="trip-pill">Happy Birthday & Safe Travels!</div>
+      <h1>Enjoy your birthday, Didi!</h1>
+      <p>Have the most amazing, fun-filled birthday and a super great trip. Click tons of photos, eat good food, laugh a lot, and come back with stories for me.</p>
+      <p style="color:#e11d48; font-weight:600; margin-bottom:14px;">Always rooting for your happiness. Love you forever! 💕</p>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="startConfetti()">Pop more confetti 🎉</button>
+        <button class="btn-soft" onclick="goTo(0)">Replay ↺</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll(".slide");
+    const dots = document.querySelectorAll(".dot");
+
+    function goTo(index) {
+      slides.forEach((s, i) => s.classList.toggle("active", i === index));
+      dots.forEach((d, i) => d.classList.toggle("active", i === index));
+    }
+
+    // Dodging "No" button on Slide 2
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    let scale = 1;
+
+    function dodge() {
+      scale = Math.min(scale + 0.16, 1.85);
+      yesBtn.style.transform = `scale(${scale})`;
+      const x = (Math.random() - 0.5) * 160;
+      const y = (Math.random() - 0.5) * 90;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    noBtn.addEventListener("mouseenter", dodge);
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      dodge();
+    });
+
+    // Slide 3 interactive message
+    const reasons = [
+      "Correct! Actually, all 3 are true anyway 😌",
+      "100% accurate. Zero arguments allowed 🤍",
+      "Plot twist: it’s A, B, AND C combined!"
+    ];
+
+    function revealReason(i) {
+      document.getElementById("quizMsg").textContent = reasons[i];
+      document.getElementById("nextFromQuiz").style.display = "inline-block";
+    }
+
+    // Slide 5 envelope open
+    function openLetter() {
+      document.getElementById("letterText").classList.add("open");
+      document.getElementById("toFinalBtn").style.display = "inline-block";
+    }
+
+    // Slide 6 confetti burst
+    function startConfetti() {
+      const colors = ["#e11d48", "#fb7185", "#f59e0b", "#a855f7", "#38bdf8", "#10b981"];
+      for (let i = 0; i < 45; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.animationDuration = (2.4 + Math.random() * 2.2) + "s";
+        c.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4800);
+      }
+    }
+  </script>
+</body>
+</html>
